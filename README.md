@@ -94,10 +94,6 @@ python -m pip freeze > outputs/environment.txt
 
 Place the new entry point beside these scripts. Reuse `engine.common.budget` for a duration-only CLI and `engine.common.output` for a new output directory; define dataset, model, optimizer settings and seeds explicitly in code. A new model requires its own construction and optimizer-parameter routing; renaming a script does not change its model. Add the new entry point to the table, document changes from the paper, and validate its metrics and parameter coverage before full runs.
 
-`covertype_training.py` replaces the former `covertype_fttransformer.py`; its experiment behavior is unchanged by the rename. Suggested alternative architectures have not been added.
-
-See [CURRENT_VS_PDF.md](CURRENT_VS_PDF.md) for the current protocol comparison and [INCONSISTENCIES.md](INCONSISTENCIES.md) for the detailed original-code audit. This package is not a claim that the paper's numerical results have been reproduced.
-
 ## Fixed protocols
 
 Classification uses batch size 128, cosine LR decay to zero over the requested epochs, AdamW betas `(0,0)`, SGD/Muon momentum zero, epsilon `1e-8`. AdamW and SGD weight decay is `0.001`. Muon matrix weights have no weight decay in the supplied implementation. Auxiliary AdamW LR is **fixed at 0.001**, with weight decay `0.01` on CIFAR and `0.001` on Covertype (Tables 9/13).
